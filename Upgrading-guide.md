@@ -1,3 +1,13 @@
+# From 3.0.8 to 3.0.9:
+
+## General:
+* Pending.
+
+# From 3.0.6 to 3.0.7 or 3.0.8:
+
+## General:
+* Nothing special at the moment.
+
 # From 3.0.5 to 3.0.6:
 
 ## General:
