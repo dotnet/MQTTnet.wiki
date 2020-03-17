@@ -196,34 +196,34 @@ This library also has support for a WebSocket based server which is integrated i
 // In class _Startup_ of the ASP.NET Core 2.0 project.
 public void ConfigureServices(IServiceCollection services)
 {
-     //this adds a hosted mqtt server to the services
+     // This adds a hosted mqtt server to the services
      services.AddHostedMqttServer(builder => builder.WithDefaultEndpointPort(1883));
 
-     //this adds tcp server support based on System.Net.Socket
+     // This adds TCP server support based on System.Net.Socket
      services.AddMqttTcpServerAdapter();
 
-     //this adds websocket support
+     // This adds websocket support
      services.AddMqttWebSocketServerAdapter();
 }
 
 public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
-    // this maps the websocket to an mqtt endpoint
+    // This maps the websocket to an MQTT endpoint
     app.UseMqttEndpoint();
-    // other stuff
+    // Other stuff
 }
 ```
 ## ASP.NET Core 2.1+
 
-_MQTTnet.AspNetCore_ is compatible with the abstractions present in ASP.NET Core 2.0 but it also offers a new tcp transport based on ASP.NET Core 2.1 Microsoft.AspNetCore.Connections.Abstractions. This transport is mutual exclusive with the old tcp transport so you may only add and use one of them. Our benchmark indicates that the new transport is up to 30 times faster. 
+_MQTTnet.AspNetCore_ is compatible with the abstractions present in ASP.NET Core 2.0 but it also offers a new TCP transport based on ASP.NET Core 2.1 Microsoft.AspNetCore.Connections.Abstractions. This transport is mutual exclusive with the old TCP transport so you may only add and use one of them. Our benchmark indicates that the new transport is up to 30 times faster. 
 
 ```csharp
 // In class _Program_ of the ASP.NET Core 2.1 or 2.2 project.
 private static IWebHost BuildWebHost(string[] args) =>
     WebHost.CreateDefaultBuilder(args)
         .UseKestrel(o => {
-            o.ListenAnyIP(1883, l => l.UseMqtt()); // mqtt pipeline
-            o.ListenAnyIP(5000); // default http pipeline
+            o.ListenAnyIP(1883, l => l.UseMqtt()); // MQTT pipeline
+            o.ListenAnyIP(5000); // Default HTTP pipeline
         })
     .UseStartup<Startup>()
     .Build();
@@ -239,6 +239,44 @@ public void ConfigureServices(IServiceCollection services)
 
      //this adds websocket support
      services.AddMqttWebSocketServerAdapter();
+}
+```
+
+## ASP.NET Core 3.0+ (Since MQTT version 3.0.9)
+
+In ASP.NET Core 3.0+, the server can be configured like this (Websockets only):
+
+```csharp
+// In class _Program_ of the ASP.NET Core 3.0+ project.
+private static IWebHost BuildWebHost(string[] args) =>
+    WebHost.CreateDefaultBuilder(args)
+        .UseKestrel(o => {
+            o.ListenAnyIP(1883, l => l.UseMqtt()); // MQTT pipeline
+            o.ListenAnyIP(5000); // Default HTTP pipeline
+        })
+    .UseStartup<Startup>()
+    .Build();
+
+// In class _Startup_ of the ASP.NET Core 3.0+ project.
+public void ConfigureServices(IServiceCollection services)
+{
+    services
+        .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
+        .AddMqttConnectionHandler()
+        .AddConnections();
+}
+
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+{
+    app.UseEndpoints(endpoints =>
+    {
+        endpoints.MapMqtt("/mqtt");
+    });
+
+    app.UseMqttServer(server =>
+    {
+        // Todo: Do something with the server
+    });
 }
 ```
 
