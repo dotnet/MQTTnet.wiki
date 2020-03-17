@@ -76,3 +76,8 @@ private async void OnDisconnected(MqttClientDisconnectedEventArgs e)
 {
 }
 ```
+
+# From 2.7.5 to 3.0.8:
+
+## General:
+* Checkout the issue under https://github.com/chkr1011/MQTTnet/issues/781 or open new issues if you are unsure.
