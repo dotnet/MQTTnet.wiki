@@ -244,7 +244,7 @@ public void ConfigureServices(IServiceCollection services)
 
 ## ASP.NET Core 3.0+ (Since MQTT version 3.0.9)
 
-In ASP.NET Core 3.0+, the server can be configured like this (Websockets only):
+In ASP.NET Core 3.0+, the server can be configured like this. Remember, that the TLS middleware connection is not yet available, so this will only work for WebSocket connections (Check https://github.com/chkr1011/MQTTnet/issues/464).
 
 ```csharp
 // In class _Program_ of the ASP.NET Core 3.0+ project.
