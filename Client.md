@@ -154,7 +154,7 @@ var message = new MqttApplicationMessageBuilder()
     .WithRetainFlag()
     .Build();
 
-await mqttClient.PublishAsync(message);
+await mqttClient.PublishAsync(message, CancellationToken.None); // Since 3.0.5 with CancellationToken
 ```
 It is not required to fill all properties of an application message. The following code shows how to create a very basic application message:
 ```csharp
