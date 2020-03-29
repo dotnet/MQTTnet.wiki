@@ -297,3 +297,50 @@ server.StartAsync(new MqttServerOptionsBuilder()
     .WithDefaultEndpointBoundIPV6Address(IPAddress.None)
     .Build()).GetAwaiter().GetResult();
 ```
+
+# Accessing the MQTT server in an ASP.NET MVC controller
+
+If we have an ASP.NET Core application that needs to send MQTT messages from an MVC controller, the `MqttService` singleton needs to be registered with dependency injection. The trick is to have two methods to correctly setup the MQTT part:
+
+1. Have `MqttService` implement all the interfaces needed to hook with MqttServer (like `IMqttServerClientConnectedHandler`, `IMqttServerApplicationMessageInterceptor`, etc.)
+
+2. Write a `ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)` method that sets up the current object as callback for the needed methods:
+```
+public void ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)
+{
+    options.WithConnectionValidator(this);
+     options.WithApplicationMessageInterceptor(this);
+}
+```
+
+3. Write a `ConfigureMqttServer(IMqttServer mqtt)` that stores the reference to the MQTT server for later use and setup the handlers:
+
+```
+public void ConfigureMqttServer(IMqttServer mqtt)
+{
+    this.mqtt = mqtt;
+    mqtt.ClientConnectedHandler = this;
+    mqtt.ClientDisconnectedHandler = this;
+}
+```
+
+Then, in your `Startup` class configure and use the service.
+
+In `ConfigureServices`:
+
+```
+services.AddSingleton<MqttService>();
+services.AddHostedMqttServerWithServices(options => {
+    var s = options.ServiceProvider.GetRequiredService<MqttService>();
+    s.ConfigureMqttServerOptions(options);
+});
+services.AddMqttConnectionHandler();
+services.AddMqttWebSocketServerAdapter();
+```
+
+In `Configure`:
+
+```
+app.UseMqttEndpoint();
+app.UseMqttServer(server => app.ApplicationServices.GetRequiredService<MqttService().ConfigureMqttServer(server));
+```
