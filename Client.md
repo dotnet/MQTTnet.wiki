@@ -44,7 +44,7 @@ var options = new MqttClientOptionsBuilder()
 ```
 
 # Dealing with special certificates
-In order to deal with special certificate errors a special validation callback is available (.NET Framework & netstandard). For UWP apps a property is available.
+In order to deal with special certificate errors a special validation callback is available (.NET Framework & netstandard). For UWP apps, a property is available.
 ```csharp
 // For .NET Framework & netstandard apps:
 var options = new MqttClientOptionsBuilder()
