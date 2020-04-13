@@ -223,3 +223,5 @@ https://github.com/aws-samples/aws-iot-core-dotnet-app-mqtt-over-websockets-sigv
 
 # Using the client in ASP.NET Core
 When using the client there is no difference between the .Net Framework, .Net Core or ASP.NET Core. The configuration above applies. The client cannot be made available using dependency injection.
+
+A sample example is available here [mqtt-client-dotnet-core](https://github.com/rafiulgits/mqtt-client-dotnet-core)
