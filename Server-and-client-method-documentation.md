@@ -8,6 +8,7 @@
 |`WithCleanSession(bool value = true)`|Allows to use the client with MQTT clean session support.|`true`|
 |`WithClientId(string value)`|Sets the used client id.|`Guid.NewGuid().ToString("N")`|
 |`WithCommunicationTimeout(TimeSpan value)`|Sets the communication timeout.|`TimeSpan.FromSeconds(10.0)`|
+|`WithConnectionUri(Uri uri)`|Sets the connection URI.|`Does not apply here.`|
 |`WithCredentials(string username, string password)`|Sets the login credentials.|`null`, required.|
 |`WithCredentials(string username, byte[] password)`|Sets the login credentials.|`null`, required.|
 |`WithExtendedAuthenticationExchangeHandler(IMqttExtendedAuthenticationExchangeHandler handler)`|Allows to handle authentication in a custom way.|`null`|
