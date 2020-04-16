@@ -33,6 +33,8 @@
 |`WithWebSocketServer(Action<MqttClientWebSocketOptions> optionsBuilder)`|Tells the client which MQTT broker to connect to (over WebSockets).|`null`, required.|
 |`WithWillMessage(MqttApplicationMessage value)`|Tells the client which last will message will be sent.|`null`|
 |`WithWillDelayInterval(uint? willDelayInterval)`|Tells the client which last will delay interval will be used.|`null`|
+|`WithUserProperty(string name, string value)`|Adds a MQTTv5 user property to the connection options.|`null`|
+|`WithUserProperty(MqttUserProperty userProperty)`|Adds a MQTTv5 user property to the connection options.|`null`|
 
 * Remarks: Either `WithTcpServer` or `WithWebSocketServer` or both are required, of course.
 
