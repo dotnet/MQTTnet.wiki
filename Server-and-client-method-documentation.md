@@ -91,30 +91,31 @@
 |Method name|Description|Default value|
 |-|-|-|
 |`Build()`|Builds the options class.|Does not apply here.|
-|WithApplicationMessageInterceptor(IMqttServerApplicationMessageInterceptor value)|Allows to work with all published messaged from the clients.|`null`|
-|WithApplicationMessageInterceptor(Action<MqttApplicationMessageInterceptorContext> value)|Allows to work with all published messaged from the clients.|`null`|
-|WithClientId(string value)|Sets the client id used for the server.|`Guid.NewGuid().ToString("N")`|
-|WithConnectionBacklog(int value)|Sets the number of connections to keep.|`10`|
-|WithConnectionValidator(IMqttServerConnectionValidator value)|Allows to validate connections with a custom handler.|`null`|
-|WithConnectionValidator(Action<MqttConnectionValidatorContext> value)|Allows to validate connections with a custom handler.|`null`|
-|WithDefaultCommunicationTimeout(TimeSpan value)|Tells the server to use the default communication timeout.|`TimeSpan.FromSeconds(15.0)`|
-|WithDefaultEndpoint()|Tells the server to use the default endpoint.|`0.0.0.0:1883`|
-|WithDefaultEndpointBoundIPAddress(IPAddress value)|Tells the server to use the default endpoint IPv4 address.|`IPAddress.Any`|
-|WithDefaultEndpointBoundIPV6Address(IPAddress value)Tells the server to use the default endpoint IPv6 address.|`IPAddress.IPv6Any`|
-|WithDefaultEndpointPort(int value)|Tells the server to use the default endpoint port.|`1883`|
-|WithEncryptedEndpoint()|Tells the server to use the encrypted endpoint.|Does not apply here.|
-|WithEncryptedEndpointBoundIPAddress(IPAddress value)|Tells the server to use the encrypted endpoint IPv4 address.|`IPAddress.Any`|
-|WithEncryptedEndpointBoundIPV6Address(IPAddress value)|Tells the server to use the encrypted endpoint IPv6 address.|`IPAddress.IPv6Any`|
-|WithEncryptedEndpointPort(int value)|Tells the server to use the encrypted endpoint port.|`8883`|
-|WithEncryptionCertificate(byte[] value)|Tells the server to use the certificate for SSL connections.|`null`|
-|WithEncryptionSslProtocol(SslProtocols value)|Tells the server to use the SSL protocol level.|`SslProtocols.Tls12`|
-|WithMaxPendingMessagesPerClient(int value)|Tells the server to allow a maximum of pending messages per client.|`250`|
-|WithPersistentSessions()|Tells the server to persist sessions.|Does not apply here.|
-|WithStorage(IMqttServerStorage value)|Tells the server to use a storage.|`null`|
-|WithSubscriptionInterceptor(IMqttServerSubscriptionInterceptor value)|Allows to work with all subscriptions from the clients.|`null`|
-|WithSubscriptionInterceptor(Action<MqttSubscriptionInterceptorContext> value)|Allows to work with all subscriptions from the clients.|`null`|
-|WithoutDefaultEndpoint()|Disables the default (non SSL) endpoint.|Does not apply here.|
-|WithoutEncryptedEndpoint()|Disables the default (SSL) endpoint.|Does not apply here.|
+|`WithApplicationMessageInterceptor(IMqttServerApplicationMessageInterceptor value)`|Allows to work with all published messaged from the clients.|`null`|
+|`WithApplicationMessageInterceptor(Action<MqttApplicationMessageInterceptorContext> value)`|Allows to work with all published messaged from the clients.|`null`|
+|`WithClientId(string value)`|Sets the client id used for the server.|`Guid.NewGuid().ToString("N")`|
+|`WithConnectionBacklog(int value)`|Sets the number of connections to keep.|`10`|
+|`WithConnectionValidator(IMqttServerConnectionValidator value)`|Allows to validate connections with a custom handler.|`null`|
+|`WithConnectionValidator(Action<MqttConnectionValidatorContext> value)`|Allows to validate connections with a custom handler.|`null`|
+|`WithDefaultCommunicationTimeout(TimeSpan value)`|Tells the server to use the default communication timeout.|`TimeSpan.FromSeconds(15.0)`|
+|`WithDefaultEndpoint()`|Tells the server to use the default endpoint.|`0.0.0.0:1883`|
+|`WithDefaultEndpointBoundIPAddress(IPAddress value)`|Tells the server to use the default endpoint IPv4 address.|`IPAddress.Any`|
+|`WithDefaultEndpointBoundIPV6Address(IPAddress value)`|Tells the server to use the default endpoint IPv6 address.|`IPAddress.IPv6Any`|
+|`WithDefaultEndpointPort(int value)`|Tells the server to use the default endpoint port.|`1883`|
+|`WithEncryptedEndpoint()`|Tells the server to use the encrypted endpoint.|Does not apply here.|
+|`WithEncryptedEndpointBoundIPAddress(IPAddress value)`|Tells the server to use the encrypted endpoint IPv4 address.|`IPAddress.Any`|
+|`WithEncryptedEndpointBoundIPV6Address(IPAddress value)`|Tells the server to use the encrypted endpoint IPv6 address.|`IPAddress.IPv6Any`|
+|`WithEncryptedEndpointPort(int value)`|Tells the server to use the encrypted endpoint port.|`8883`|
+|`WithEncryptionCertificate(byte[] value)`|Tells the server to use the certificate for SSL connections.|`null`|
+|`WithEncryptionSslProtocol(SslProtocols value)`|Tells the server to use the SSL protocol level.|`SslProtocols.Tls12`|
+|`WithMaxPendingMessagesPerClient(int value)`|Tells the server to allow a maximum of pending messages per client.|`250`|
+|`WithPersistentSessions()`|Tells the server to persist sessions.|Does not apply here.|
+|`WithStorage(IMqttServerStorage value)`|Tells the server to use a storage.|`null`|
+|`WithSubscriptionInterceptor(IMqttServerSubscriptionInterceptor value)`|Allows to work with all subscriptions from the clients.|`null`|
+|`WithSubscriptionInterceptor(Action<MqttSubscriptionInterceptorContext> value)`|Allows to work with all subscriptions from the clients.|`null`|
+|`WithoutDefaultEndpoint()`|Disables the default (non SSL) endpoint.|Does not apply here.|
+|`WithoutEncryptedEndpoint()`|Disables the default (SSL) endpoint.|Does not apply here.|
+|`WithUnsubscriptionInterceptor(IMqttServerUnsubscriptionInterceptor value)`|Adds an interceptor for the unsubscription.|`null`|
 
 ## Server methods and properties
 
