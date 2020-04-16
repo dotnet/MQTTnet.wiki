@@ -121,18 +121,18 @@
 
 |Method name|Description|Default value|
 |-|-|-|
-|IMqttServerClientConnectedHandler ClientConnectedHandler|`The connected handler to perform actions when a client connected.`|`null`|
-|IMqttServerClientDisconnectedHandler ClientDisconnectedHandler|`The disconnected handler to perform actions when a client lost the connection.`|`null`|
-|IMqttServerClientSubscribedTopicHandler ClientSubscribedTopicHandler|`The subscribed handler to perform actions when a client subscribed.`|`null`|
-|IMqttServerClientUnsubscribedTopicHandler ClientUnsubscribedTopicHandler|The subscribed handler to perform actions when a client unsubscribed.|`null`|
-|IMqttServerOptions Options|The server options set to the client.|`null`|
-|IMqttServerStartedHandler StartedHandler|`The started handler to perform actions when the server started.`|`null`|
-|IMqttServerStoppedHandler StoppedHandler|`The stopped handler to perform actions when the server stopped.`|`null`|
-|Task ClearRetainedApplicationMessagesAsync()|Clears the retained application messages.|Does not apply here.|
-|Task<IList<IMqttClientStatus>> GetClientStatusAsync()|Gets the client status.|Does not apply here.|
-|Task<IList<MqttApplicationMessage>> GetRetainedApplicationMessagesAsync()|Gets the retained application messages.|Does not apply here.|
-|Task<IList<IMqttSessionStatus>> GetSessionStatusAsync()|Gets the session status.|Does not apply here.|
-|Task StartAsync(IMqttServerOptions options)|Starts the server.|Does not apply here.|
-|Task StopAsync()|Stops the server.|Does not apply here.|
-|Task SubscribeAsync(string clientId, ICollection<TopicFilter> topicFilters)|Subscribes the server to topics.|Does not apply here.|
-|Task UnsubscribeAsync(string clientId, ICollection<string> topicFilters)|Unsubscribes the server from topics|Does not apply here.|
+|`IMqttServerClientConnectedHandler ClientConnectedHandler`|`The connected handler to perform actions when a client connected.`|`null`|
+|`IMqttServerClientDisconnectedHandler ClientDisconnectedHandler`|`The disconnected handler to perform actions when a client lost the connection.`|`null`|
+|`IMqttServerClientSubscribedTopicHandler ClientSubscribedTopicHandler`|`The subscribed handler to perform actions when a client subscribed.`|`null`|
+|`IMqttServerClientUnsubscribedTopicHandler ClientUnsubscribedTopicHandler`|The subscribed handler to perform actions when a client unsubscribed.|`null`|
+|`IMqttServerOptions Options`|The server options set to the client.|`null`|
+|`IMqttServerStartedHandler StartedHandler`|`The started handler to perform actions when the server started.`|`null`|
+|`IMqttServerStoppedHandler StoppedHandler`|`The stopped handler to perform actions when the server stopped.`|`null`|
+|`Task ClearRetainedApplicationMessagesAsync()`|Clears the retained application messages.|Does not apply here.|
+|`Task<IList<IMqttClientStatus>> GetClientStatusAsync()`|Gets the client status.|Does not apply here.|
+|`Task<IList<MqttApplicationMessage>> GetRetainedApplicationMessagesAsync()`|Gets the retained application messages.|Does not apply here.|
+|`Task<IList<IMqttSessionStatus>> GetSessionStatusAsync()`|Gets the session status.|Does not apply here.|
+|`Task StartAsync(IMqttServerOptions options)`|Starts the server.|Does not apply here.|
+|`Task StopAsync()`|Stops the server.|Does not apply here.|
+|`Task SubscribeAsync(string clientId, ICollection<TopicFilter> topicFilters)`|Subscribes the server to topics.|Does not apply here.|
+|`Task UnsubscribeAsync(string clientId, ICollection<string> topicFilters)`|Unsubscribes the server from topics|Does not apply here.|
