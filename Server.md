@@ -281,7 +281,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 ```
 
 # Windows IoT Core and UWP localhost loopback addresses
-In Windows IoT Core as well as in UWP, loopback connections (127.0.0.1) are not allowed. If you try to connect to a locally running server (broker), this will fail.
+In Windows IoT Core as well as in UWP, loopback connections (127.0.0.1) are not allowed. If you try to connect to a locally running server (broker), this will fail. See [Communicating with localhost (loopback)](https://docs.microsoft.com/en-us/windows/iot-core/develop-your-app/loopback) for enable loopback in Windows 10 IoT Core and UWP-apps.
 
 # Special notice for using the server project in Android
 
