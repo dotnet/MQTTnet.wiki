@@ -43,6 +43,25 @@ var options = new MqttClientOptionsBuilder()
     .Build();
 ```
 
+# Certificate based authentication
+The following code shows how to connect to server by using certificate based authentication:
+```csharp
+// Certificate based authentication
+List<X509Certificate> certs = new List<X509Certificate>
+{
+    new X509Certificate2("myCert.pfx")
+};
+
+var options = new MqttClientOptionBuilder()
+    .WithTcpServer(broker, port)
+    .WithTls(new MqttClientOptionsBuilderTlsParameters
+    {
+        UseTls = true,
+        Certificates = certs
+    })
+    .Build();
+```
+
 # Dealing with special certificates
 In order to deal with special certificate errors a special validation callback is available (.NET Framework & netstandard). For UWP apps, a property is available.
 ```csharp
