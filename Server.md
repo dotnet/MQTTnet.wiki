@@ -344,3 +344,74 @@ In `Configure`:
 app.UseMqttEndpoint();
 app.UseMqttServer(server => app.ApplicationServices.GetRequiredService<MqttService().ConfigureMqttServer(server));
 ```
+
+## Using AttributeRouting with ASP.NET Core 3.0+ or .NET 4.6+
+
+Add the AttributeRouting package to your project from https://www.nuget.org/packages/MQTTnet.AspNetCore.AttributeRouting
+
+Modify your startup.cs with the following:
+
+```diff
+// In class _Startup_ of the ASP.NET Core 3.0+ project.
+public void ConfigureServices(IServiceCollection services)
+{
++    // Identify and build routes for the current assembly
++    services.AddMqttControllers();
+
+    services
+-        .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
++        .AddHostedMqttServerWithServices(mqttServer =>
++		{
++			// Optionally set server options here
++			mqttServer.WithoutDefaultEndpoint();
++
++			// Enable Attribute routing
++			mqttServer.WithAttributeRouting();
++		})
+        .AddMqttConnectionHandler()
+        .AddConnections();
+}
+```
+
+Create your controllers by inheriting from `MqttBaseController`.  Use the attribute `MqttRoute` on your assembly, controller or action to route messages whose topic matches the route to your actions.
+
+Here is an example controller:
+
+```csharp
+    [MqttController]
+    [MqttRoute("[controller]")]
+    public class MqttWeatherForecastController : MqttBaseController
+    {
+        private readonly ILogger<MqttWeatherForecastController> _logger;
+
+        // Controllers have full support for dependency injection just like AspNetCore controllers
+        public MqttWeatherForecastController(ILogger<MqttWeatherForecastController> logger)
+        {
+            _logger = logger;
+        }
+
+        // Supports template routing with typed constraints
+        [MqttRoute("{zipCode:int}/temperature")]
+        public Task WeatherReport(int zipCode)
+        {
+            // We have access to the MqttContext
+            if (zipCode != 90210) { MqttContext.CloseConnection = true; }
+
+            // We have access to the raw message.  There is no model binding (yet) so we get our message like
+            // this instead of using a [FromBody] attribute.
+            var temperature = BitConverter.ToDouble(Message.Payload);
+
+            _logger.LogInformation($"It's {temperature} degrees in Hollywood");
+
+            // Example validation
+            if (temperature <= 0 || temperature >= 130)
+            {
+                // Prevents the message from being published on the topic to any subscribers
+                return BadMessage();
+            }
+
+            // Publish the message to all subscribers on this topic
+            return Ok();
+        }
+    }
+```
