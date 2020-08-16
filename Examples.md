@@ -10,4 +10,5 @@
 |Simple WinForms client application (By [@grammyleung](https://github.com/grammyleung)).|[Link](https://github.com/SeppPenner/MQTTnet.TestApp.WinForm)|
 |A simple MQTT server.|[Link](https://github.com/SeppPenner/SimpleMqttServer)|
 |A simple MQTT bridge.|[Link](https://github.com/SeppPenner/MqttBridge)|
-|A clustered version of MQTT brokers|[Link](https://github.com/SeppPenner/NetCoreMQTTExampleCluster)
+|A clustered version of MQTT brokers|[Link](https://github.com/SeppPenner/NetCoreMQTTExampleCluster)|
+|Using AttributeRouting with your AspNetCore application|[Link](https://github.com/Atlas-LiftTech/MQTTnet.AspNetCore.AttributeRouting)|
