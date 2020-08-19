@@ -242,12 +242,12 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-## ASP.NET Core 3.0+ (Since MQTT version 3.0.9)
+## ASP.NET Core 3.1+ (Since MQTT version 3.0.9)
 
-In ASP.NET Core 3.0+, the server can be configured like this. Remember, that the TLS middleware connection is not yet available, so this will only work for WebSocket connections (Check https://github.com/chkr1011/MQTTnet/issues/464).
+In ASP.NET Core 3.1+, the server can be configured like this. Remember, that the TLS middleware connection is not yet available, so this will only work for WebSocket connections (Check https://github.com/chkr1011/MQTTnet/issues/464).
 
 ```csharp
-// In class _Program_ of the ASP.NET Core 3.0+ project.
+// In class _Program_ of the ASP.NET Core 3.1+ project.
 private static IWebHost BuildWebHost(string[] args) =>
     WebHost.CreateDefaultBuilder(args)
         .UseKestrel(o => {
@@ -257,7 +257,7 @@ private static IWebHost BuildWebHost(string[] args) =>
     .UseStartup<Startup>()
     .Build();
 
-// In class _Startup_ of the ASP.NET Core 3.0+ project.
+// In class _Startup_ of the ASP.NET Core 3.1+ project.
 public void ConfigureServices(IServiceCollection services)
 {
     services
