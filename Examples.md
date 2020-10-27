@@ -12,3 +12,4 @@
 |A simple MQTT bridge.|[Link](https://github.com/SeppPenner/MqttBridge)|
 |A clustered version of MQTT brokers|[Link](https://github.com/SeppPenner/NetCoreMQTTExampleCluster)|
 |Using AttributeRouting with your AspNetCore application|[Link](https://github.com/Atlas-LiftTech/MQTTnet.AspNetCore.AttributeRouting)|
+|Using the MQTT client in VB.net|[Link](https://github.com/chkr1011/MQTTnet/wiki/Using-the-MQTT-client-in-VB.net)|
