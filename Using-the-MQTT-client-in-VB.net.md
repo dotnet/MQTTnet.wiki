@@ -1,4 +1,4 @@
-The following example shows how MQTTnet can be used in VB.net (Thanks to @adamwSE and @pyramidak).
+The following example shows how MQTTnet can be used in VB.net (Thanks to [@adamwSE](https://github.com/adamwSE) and [@pyramidak](https://github.com/pyramidak)).
 
 ```vbnet
 Dim mqClient As MqttClient
