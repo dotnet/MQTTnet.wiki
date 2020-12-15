@@ -309,7 +309,7 @@ If we have an ASP.NET Core application that needs to send MQTT messages from an 
 public void ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)
 {
     options.WithConnectionValidator(this);
-     options.WithApplicationMessageInterceptor(this);
+    options.WithApplicationMessageInterceptor(this);
 }
 ```
 
@@ -342,7 +342,7 @@ In `Configure`:
 
 ```
 app.UseMqttEndpoint();
-app.UseMqttServer(server => app.ApplicationServices.GetRequiredService<MqttService().ConfigureMqttServer(server));
+app.UseMqttServer(server => app.ApplicationServices.GetRequiredService<MqttService>().ConfigureMqttServer(server));
 ```
 
 ## Using AttributeRouting with ASP.NET Core 3.0+ or .NET 4.6+
