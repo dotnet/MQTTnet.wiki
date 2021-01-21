@@ -1,4 +1,14 @@
+# From 3.0.10 to 3.0.11 or 3.0.12:
+
+## General:
+* Nothing special at the moment.
+
 # From 3.0.9 to 3.0.10 or 3.0.8:
+
+## General:
+* Breaking: Argument `logger` removed from `IMqttChannelAdapter MQTTnet.Adapter.CreateClientAdapter(IMqttClientOptions options, IMqttNetLogger logger)`. 
+
+# From 3.0.8 to 3.0.9:
 
 ## General:
 * Nothing special at the moment.
