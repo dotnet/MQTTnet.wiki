@@ -1,7 +1,14 @@
-# From 3.0.8 to 3.0.9:
+# From 3.0.9 to 3.0.10 or 3.0.8:
 
 ## General:
 * Nothing special at the moment.
+
+# From 3.0.8 to 3.0.9:
+
+## General:
+* Replace `MQTTnet.Diagnostics.IMqttNetChildLogger`with `MQTTnet.Diagnostics.IMqttNetLogger`.
+* Replace `MQTTnet.AspNetCore.ApplicationBuilderExtensions.SelectSubProtocol(requestedSubProtocolValues)` with `MQTTnet.AspNetCore.MqttSubProtocolSelector.SelectSubProtocol(requestedSubProtocolValues)`.
+* Class `MQTTnet.AspNetCore.ApplicationBuilderExtensions` is deprecated and will be removed in a future version.
 
 # From 3.0.6 to 3.0.7 or 3.0.8:
 
