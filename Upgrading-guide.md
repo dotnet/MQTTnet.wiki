@@ -6,12 +6,9 @@
 # From 3.0.9 to 3.0.10 or 3.0.8:
 
 ## General:
-* Breaking: Argument `logger` removed from `IMqttChannelAdapter MQTTnet.Adapter.CreateClientAdapter(IMqttClientOptions options, IMqttNetLogger logger)`. 
-
-# From 3.0.8 to 3.0.9:
-
-## General:
-* Nothing special at the moment.
+* Argument `logger` removed from `IMqttChannelAdapter MQTTnet.Adapter.CreateClientAdapter(IMqttClientOptions options, IMqttNetLogger logger)`.
+  Create a constructor in your AdapterFactory and pass there the logger.
+* Pass the root logger to `MQTTnet.Adapter.MqttChannelAdapter`. For other use cases where you previously created an `CreateChildLogger` create a `CreateScopedLogger`.
 
 # From 3.0.8 to 3.0.9:
 
