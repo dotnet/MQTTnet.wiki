@@ -1,9 +1,9 @@
-# From 3.0.10 to 3.0.11 or 3.0.12:
+# From 3.0.11 to 3.0.12 or 3.0.13:
 
 ## General:
-* Nothing special at the moment.
+* Rename namespace `MQTTnet.AspNetCore` to `MQTTnet.AspNetCore.Extensions`.
 
-# From 3.0.9 to 3.0.10 or 3.0.8:
+# From 3.0.9 to 3.0.10 or 3.0.11:
 
 ## General:
 * Argument `logger` removed from `IMqttChannelAdapter MQTTnet.Adapter.CreateClientAdapter(IMqttClientOptions options, IMqttNetLogger logger)`.
