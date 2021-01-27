@@ -280,6 +280,40 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 }
 ```
 
+## .NET 5.0
+
+```csharp
+// In class _Program_ of the .NET 5.0 project.
+private static IWebHost BuildWebHost(string[] args) =>
+    WebHost.CreateDefaultBuilder(args)
+        .UseKestrel(o => {
+            o.ListenAnyIP(1883, l => l.UseMqtt()); // MQTT pipeline
+            o.ListenAnyIP(5000); // Default HTTP pipeline
+        })
+        .MapConnectionHandler<MqttConnectionHandler>("/mqtt", httpConnectionDispatcherOptions => httpConnectionDispatcherOptions.WebSockets.SubProtocolSelector = protocolList => protocolList.FirstOrDefault() ?? string.Empty);
+    .UseStartup<Startup>()
+    .Build();
+
+// In class _Startup_ of the .NET 5.0 project.
+public void ConfigureServices(IServiceCollection services)
+{
+    services
+        .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
+        .AddMqttConnectionHandler()
+        .AddConnections();
+}
+
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+{
+    app.UseEndpoints(endpoints => { endpoints.MapConnectionHandler<MqttConnectionHandler>("/mqtt"); });
+
+    app.UseMqttServer(server =>
+    {
+        // Todo: Do something with the server
+    });
+}
+```
+
 # Windows IoT Core and UWP localhost loopback addresses
 In Windows IoT Core as well as in UWP, loopback connections (127.0.0.1) are not allowed. If you try to connect to a locally running server (broker), this will fail. See [Communicating with localhost (loopback)](https://docs.microsoft.com/en-us/windows/iot-core/develop-your-app/loopback) for enable loopback in Windows 10 IoT Core and UWP-apps.
 
