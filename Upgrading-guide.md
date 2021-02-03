@@ -1,3 +1,8 @@
+# From 3.0.13 to 3.0.14:
+
+## General:
+* `MQTTnet.Adapter.MqttChannelAdapter` constructor has additional argument `IMqttPacketInspector` which is avalable as prroperty in `MQTTnet.Client.Options.IMqttClientOptions`.
+
 # From 3.0.11 to 3.0.12 or 3.0.13:
 
 ## General:
