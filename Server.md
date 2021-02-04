@@ -282,35 +282,75 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 
 ## .NET 5.0
 
+In class _Program_ of the .NET 5.0 project:
 ```csharp
-// In class _Program_ of the .NET 5.0 project.
-private static IWebHost BuildWebHost(string[] args) =>
-    WebHost.CreateDefaultBuilder(args)
-        .UseKestrel(o => {
-            o.ListenAnyIP(1883, l => l.UseMqtt()); // MQTT pipeline
-            o.ListenAnyIP(5000); // Default HTTP pipeline
-        })
-        .MapConnectionHandler<MqttConnectionHandler>("/mqtt", httpConnectionDispatcherOptions => httpConnectionDispatcherOptions.WebSockets.SubProtocolSelector = protocolList => protocolList.FirstOrDefault() ?? string.Empty);
-    .UseStartup<Startup>()
-    .Build();
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Hosting;
 
-// In class _Startup_ of the .NET 5.0 project.
-public void ConfigureServices(IServiceCollection services)
+using MQTTnet.AspNetCore.Extensions;
+
+public class Program
 {
-    services
-        .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
-        .AddMqttConnectionHandler()
-        .AddConnections();
-}
-
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-    app.UseEndpoints(endpoints => { endpoints.MapConnectionHandler<MqttConnectionHandler>("/mqtt"); });
-
-    app.UseMqttServer(server =>
+    public static void Main(string[] args)
     {
-        // Todo: Do something with the server
-    });
+        CreateHostBuilder(args).Build().Run();
+    }
+
+    public static IHostBuilder CreateHostBuilder(string[] args) =>
+        Host.CreateDefaultBuilder(args)
+            .ConfigureWebHostDefaults(webBuilder =>
+            {
+                webBuilder.UseKestrel(
+                    o =>
+                    {
+                        o.ListenAnyIP(1883, l => l.UseMqtt()); // MQTT pipeline
+                        o.ListenAnyIP(5000); // Default HTTP pipeline
+                    });
+
+                webBuilder.UseStartup<Startup>();
+            });
+}
+```
+
+In class _Startup_ of the .NET 5.0 project:
+```csharp
+using System.Linq;
+
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+
+using MQTTnet.AspNetCore;
+using MQTTnet.AspNetCore.Extensions;
+
+public class Startup
+{
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services
+            .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
+            .AddMqttConnectionHandler()
+            .AddConnections();
+    }
+
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+        app.UseRouting();
+
+        app.UseEndpoints(endpoints =>
+        {
+            endpoints.MapConnectionHandler<MqttConnectionHandler>(
+                "/mqtt",
+                httpConnectionDispatcherOptions => httpConnectionDispatcherOptions.WebSockets.SubProtocolSelector =
+                                                       protocolList =>
+                                                           protocolList.FirstOrDefault() ?? string.Empty);
+        });
+
+        app.UseMqttServer(server =>
+        {
+            // Todo: Do something with the server
+        });
+    }
 }
 ```
 
