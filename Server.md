@@ -429,8 +429,8 @@ Modify your startup.cs with the following:
 // In class _Startup_ of the ASP.NET Core 3.0+ project.
 public void ConfigureServices(IServiceCollection services)
 {
-+    // Identify and build routes for the current assembly
-+    services.AddMqttControllers();
+    // Identify and build routes for the current assembly
+    services.AddMqttControllers();
 
     services
         .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
@@ -489,3 +489,7 @@ Here is an example controller:
         }
     }
 ```
+
+## Using WebSockets with Net5.0
+
+Check https://github.com/chkr1011/MQTTnet/blob/master/Source/MQTTnet.Server/Web/Startup.cs for a correct WebSocket implementation in Net5.0.
