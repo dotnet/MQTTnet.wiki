@@ -44,7 +44,7 @@ var options = new MqttClientOptionsBuilder()
 ```
 
 # Certificate based authentication
-The following code shows how to connect to server by using certificate based authentication:
+The following code shows how to connect to the server by using certificate based authentication:
 ```csharp
 // Certificate based authentication
 List<X509Certificate> certs = new List<X509Certificate>
@@ -60,6 +60,29 @@ var options = new MqttClientOptionBuilder()
         Certificates = certs
     })
     .Build();
+```
+
+# TLS using a client certificate
+The following code shows how to connect to the server by using a client certificate based authentication:
+```csharp
+var caCert = X509Certificate.CreateFromCertFile(@"CA-cert.crt");
+var clientCert = new X509Certificate2(@"client-certificate.pfx", "ExportPasswordUsedWhenCreatingPfxFile");
+
+var options = new ManagedMqttClientOptionsBuilder()
+    .WithClientOptions(new MqttClientOptionsBuilder()
+    .WithClientId(Guid.NewGuid().ToString())
+    .WithTcpServer(host, port)
+    .WithTls(new MqttClientOptionsBuilderTlsParameters()
+        {
+            UseTls = true,
+            SslProtocol = System.Security.Authentication.SslProtocols.Tls12,
+            Certificates = new List<X509Certificate>()
+            {
+                caCert, clientCert
+            }
+        })
+    .Build())
+.Build();
 ```
 
 # Dealing with special certificates
