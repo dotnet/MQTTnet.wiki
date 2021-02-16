@@ -85,6 +85,12 @@ var options = new ManagedMqttClientOptionsBuilder()
 .Build();
 ```
 
+The CA certificate is in the *.crt format, the client certificate should be in *.pfx and should have the password that was used to export the file from the private key and certificate originally. The *.pfx file can becreated using openssl as below:
+
+```log
+openssl pkcs12 -export -out certificate.pfx -inkey privateKey.key -in clientCertificate.cer
+```
+
 # Dealing with special certificates
 In order to deal with special certificate errors a special validation callback is available (.NET Framework & netstandard). For UWP apps, a property is available.
 ```csharp
