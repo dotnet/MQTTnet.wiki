@@ -433,15 +433,15 @@ public void ConfigureServices(IServiceCollection services)
 +    services.AddMqttControllers();
 
     services
--        .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
-+        .AddHostedMqttServerWithServices(mqttServer =>
-+		{
-+			// Optionally set server options here
-+			mqttServer.WithoutDefaultEndpoint();
-+
-+			// Enable Attribute routing
-+			mqttServer.WithAttributeRouting();
-+		})
+        .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
+        .AddHostedMqttServerWithServices(mqttServer =>
+            {
+                // Optionally set server options here
+                mqttServer.WithoutDefaultEndpoint();
+
+                // Enable Attribute routing
+                mqttServer.WithAttributeRouting();
+            })
         .AddMqttConnectionHandler()
         .AddConnections();
 }
