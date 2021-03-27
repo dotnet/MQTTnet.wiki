@@ -280,7 +280,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 }
 ```
 
-## .NET 5.0
+## ASP.NET 5.0
 
 In class _Program_ of the .NET 5.0 project:
 ```csharp
