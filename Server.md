@@ -282,7 +282,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 
 ## ASP.NET 5.0
 
-In class _Program_ of the .NET 5.0 project:
+In class _Program_ of the ASP.NET 5.0 project:
 ```csharp
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Hosting;
@@ -312,7 +312,7 @@ public class Program
 }
 ```
 
-In class _Startup_ of the .NET 5.0 project:
+In class _Startup_ of the ASP.NET 5.0 project:
 ```csharp
 using System.Linq;
 
