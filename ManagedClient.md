@@ -19,7 +19,7 @@ var options = new ManagedMqttClientOptionsBuilder()
     .Build();
 
 var mqttClient = new MqttFactory().CreateManagedMqttClient();
-await mqttClient.SubscribeAsync(new TopicFilterBuilder().WithTopic("my/topic").Build());
+await mqttClient.SubscribeAsync(new MqttTopicFilterBuilder().WithTopic("my/topic").Build());
 await mqttClient.StartAsync(options);
 
 // StartAsync returns immediately, as it starts a new thread using Task.Run, 
