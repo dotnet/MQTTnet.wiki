@@ -186,7 +186,7 @@ mqttClient.UseConnectedHandler(async e =>
     Console.WriteLine("### CONNECTED WITH SERVER ###");
 
     // Subscribe to a topic
-    await mqttClient.SubscribeAsync(new MqttTopicFilterBuilder().WithTopic("my/topic").Build());
+    await mqttClient.SubscribeAsync(new MqttClientSubscribeOptionsBuilder().WithTopic("my/topic").Build());
 
     Console.WriteLine("### SUBSCRIBED ###");
 });
