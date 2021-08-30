@@ -263,11 +263,48 @@ void mqtt_Callback(char *topic, byte *payload, unsigned int payloadLength)
 ```
 
 # Connecting with Amazon AWS
+
+## Websockets
 Due to a known issue with WebSocket implementation for .NET it is not possible to connect with Amazon AWS with MQTTnet because it relies on the .NET implementation of WebSockets.
 
 But there is a sample available which shows how to use a different transport layer implementation.
 
 https://github.com/aws-samples/aws-iot-core-dotnet-app-mqtt-over-websockets-sigv4
+
+## TCP with certificates
+
+1. Remove the Amazon root certificate and just pass the client certificate in the `.pfx` format:
+
+```csharp
+List<X509Certificate> certs = new List<X509Certificate>
+{
+    new X509Certificate2("ClientCertPath", "ClientCertPass", X509KeyStorageFlags.Exportable)
+};
+```
+
+2. Use the following client code:
+
+```csharp
+var clientOptions = new MqttClientOptionsBuilder()
+    .WithTcpServer(endpoint, port)
+    .WithKeepAlivePeriod(new TimeSpan(0, 0, 0, 300))
+    .WithTls(new MqttClientOptionsBuilderTlsParameters
+    {
+        UseTls = true,
+#pragma warning disable CS0618 // Type or member is obsolete
+        CertificateValidationCallback = (X509Certificate x, X509Chain y, System.Net.Security.SslPolicyErrors z, IMqttClientOptions o) =>
+#pragma warning restore CS0618 // Type or member is obsolete
+        {
+            return true;
+        },
+        AllowUntrustedCertificates = false,
+        IgnoreCertificateChainErrors = false,
+        IgnoreCertificateRevocationErrors = false,
+        Certificates = certs
+    })
+    .WithProtocolVersion(MqttProtocolVersion.V311)
+    .Build();
+```
 
 # Using the client in ASP.NET Core
 When using the client there is no difference between the .Net Framework, .Net Core or ASP.NET Core. The configuration above applies. The client cannot be made available using dependency injection.
