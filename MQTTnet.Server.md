@@ -9,3 +9,5 @@ There are official binaries available as well. These can be found under the [Rel
 * MQTTnet.Server-Linux-x64
 * MQTTnet.Server-Portable
 * MQTTnet.Server-Windows
+
+The project is now ported to https://github.com/chkr1011/MQTTnet.Server and binaries will be available from there soon.
