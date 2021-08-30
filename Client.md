@@ -317,6 +317,7 @@ openssl s_client -CAfile awsca.pem -cert xxx.pem.crt -key xxx.pem.key -connect y
 ```
 * the certificate attached to the thing is activated.
 * you have attached one policy (or several) that allows the thing to connect, subscribe, publish and receive.
+* you're **not** using a feature that isn't supported (Retained messages, will messages, Unsupported QoS 2).
 
 If you're absolutely sure of the above, then start troubleshooting certificates.
 
