@@ -306,6 +306,20 @@ var clientOptions = new MqttClientOptionsBuilder()
     .Build();
 ```
 
+## Troubleshooting
+
+Before digging dip on certificates, make sure that
+
+* you have the correct URL. Copy it from "Interact" section of the "thing".
+* you can connect to that URL using openssl:
+```bash
+openssl s_client -CAfile awsca.pem -cert xxx.pem.crt -key xxx.pem.key -connect yyy.iot.region.amazonaws.com:8883
+```
+* the certificate attached to the thing is activated.
+* you have attached one policy (or several) that allows the thing to connect, subscribe, publish and receive.
+
+If you're absolutely sure of the above, then start troubleshooting certificates.
+
 # Using the client in ASP.NET Core
 When using the client there is no difference between the .Net Framework, .Net Core or ASP.NET Core. The configuration above applies. The client cannot be made available using dependency injection.
 
