@@ -515,7 +515,6 @@ public static class Program
 
 In the class `Startup.cs`, use the following code:
 ```csharp
-// Todo @HansM: Format
 public class Startup
 {
     public void ConfigureServices(IServiceCollection services)
