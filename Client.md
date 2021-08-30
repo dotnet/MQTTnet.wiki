@@ -321,6 +321,10 @@ openssl s_client -CAfile awsca.pem -cert xxx.pem.crt -key xxx.pem.key -connect y
 
 If you're absolutely sure of the above, then start troubleshooting certificates.
 
+## Some small snippets
+* Net Framework: https://gist.github.com/jkoplo/16f25875f7aca9503a7520fcda99005f
+* NetCore: https://gist.github.com/jkoplo/bd60cfe1a02c6e13b0a2d753289ae00f
+
 # Using the client in ASP.NET Core
 When using the client there is no difference between the .Net Framework, .Net Core or ASP.NET Core. The configuration above applies. The client cannot be made available using dependency injection.
 
