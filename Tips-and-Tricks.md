@@ -35,7 +35,7 @@ If we have an ASP.NET Core application that needs to send MQTT messages from an 
 1. Have `MqttService` implement all the interfaces needed to hook with MqttServer (like `IMqttServerClientConnectedHandler`, `IMqttServerApplicationMessageInterceptor`, etc.)
 
 2. Write a `ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)` method that sets up the current object as callback for the needed methods:
-```
+```csharp
 public void ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)
 {
     options.WithConnectionValidator(this);
@@ -45,7 +45,7 @@ public void ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)
 
 3. Write a `ConfigureMqttServer(IMqttServer mqtt)` that stores the reference to the MQTT server for later use and setup the handlers:
 
-```
+```csharp
 public void ConfigureMqttServer(IMqttServer mqtt)
 {
     this.mqtt = mqtt;
@@ -58,7 +58,7 @@ Then, in your `Startup` class configure and use the service.
 
 In `ConfigureServices`:
 
-```
+```csharp
 services.AddSingleton<MqttService>();
 services.AddHostedMqttServerWithServices(options => {
     var s = options.ServiceProvider.GetRequiredService<MqttService>();
@@ -70,7 +70,7 @@ services.AddMqttWebSocketServerAdapter();
 
 In `Configure`:
 
-```
+```csharp
 app.UseMqttEndpoint();
 app.UseMqttServer(server => app.ApplicationServices.GetRequiredService<MqttService().ConfigureMqttServer(server));
 ```
