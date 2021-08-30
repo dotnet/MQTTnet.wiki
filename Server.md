@@ -379,7 +379,7 @@ If we have an ASP.NET Core application that needs to send MQTT messages from an 
 1. Have `MqttService` implement all the interfaces needed to hook with MqttServer (like `IMqttServerClientConnectedHandler`, `IMqttServerApplicationMessageInterceptor`, etc.)
 
 2. Write a `ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)` method that sets up the current object as callback for the needed methods:
-```
+```csharp
 public void ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)
 {
     options.WithConnectionValidator(this);
@@ -389,7 +389,7 @@ public void ConfigureMqttServerOptions(AspNetMqttServerOptionsBuilder options)
 
 3. Write a `ConfigureMqttServer(IMqttServer mqtt)` that stores the reference to the MQTT server for later use and setup the handlers:
 
-```
+```csharp
 public void ConfigureMqttServer(IMqttServer mqtt)
 {
     this.mqtt = mqtt;
@@ -402,7 +402,7 @@ Then, in your `Startup` class configure and use the service.
 
 In `ConfigureServices`:
 
-```
+```csharp
 services.AddSingleton<MqttService>();
 services.AddHostedMqttServerWithServices(options => {
     var s = options.ServiceProvider.GetRequiredService<MqttService>();
@@ -414,7 +414,7 @@ services.AddMqttWebSocketServerAdapter();
 
 In `Configure`:
 
-```
+```csharp
 app.UseMqttEndpoint();
 app.UseMqttServer(server => app.ApplicationServices.GetRequiredService<MqttService>().ConfigureMqttServer(server));
 ```
@@ -425,7 +425,7 @@ Add the AttributeRouting package to your project from https://www.nuget.org/pack
 
 Modify your startup.cs with the following:
 
-```diff
+```csharp
 // In class _Startup_ of the ASP.NET Core 3.0+ project.
 public void ConfigureServices(IServiceCollection services)
 {
@@ -492,4 +492,108 @@ Here is an example controller:
 
 ## Using WebSockets with Net5.0
 
-Check https://github.com/chkr1011/MQTTnet/blob/master/Source/MQTTnet.Server/Web/Startup.cs for a correct WebSocket implementation in Net5.0.
+In the class `Program.cs`, use the known setup (as described above already):
+```csharp
+public static class Program
+{
+    public static Task Main(string[] args)
+    {
+        return BuildWebHost(args).RunAsync();
+    }
+
+    private static IWebHost BuildWebHost(string[] args) =>
+        WebHost.CreateDefaultBuilder(args)
+            .UseKestrel(o =>
+            {
+                o.ListenAnyIP(1883, l => l.UseMqtt());
+                o.ListenAnyIP(5000); // default http pipeline
+            })
+            .UseStartup<Startup>()
+            .Build();
+}
+```
+
+In the class `Startup.cs`, use the following code:
+```csharp
+// Todo @HansM: Format
+public class Startup
+    {
+        // In class _Startup_ of the ASP.NET Core 2.0 project.
+
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services
+                .AddHostedMqttServer(mqttServer => mqttServer.WithoutDefaultEndpoint())
+                .AddMqttConnectionHandler()
+                .AddConnections();
+        }
+
+        // In class _Startup_ of the ASP.NET Core 3.1 project.
+#if NETCOREAPP3_1 || NET5_0
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        {
+            app.UseRouting();
+
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapMqtt("/mqtt");
+            });
+#else 
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            app.UseConnections(c => c.MapMqtt("/mqtt"));
+#endif
+
+            app.UseMqttServer(server =>
+            {
+                server.StartedHandler = new MqttServerStartedHandlerDelegate(async args =>
+                {
+                    var frameworkName = GetType().Assembly.GetCustomAttribute<TargetFrameworkAttribute>()?
+                        .FrameworkName;
+
+                    var msg = new MqttApplicationMessageBuilder()
+                        .WithPayload($"Mqtt hosted on {frameworkName} is awesome")
+                        .WithTopic("message");
+
+                    while (true)
+                    {
+                        try
+                        {
+                            await server.PublishAsync(msg.Build());
+                            msg.WithPayload($"Mqtt hosted on {frameworkName} is still awesome at {DateTime.Now}");
+                        }
+                        catch (Exception e)
+                        {
+                            Console.WriteLine(e);
+                        }
+                        finally
+                        {
+                            await Task.Delay(TimeSpan.FromSeconds(2));
+                        }
+                    }
+                });
+            });
+
+            app.Use((context, next) =>
+            {
+                if (context.Request.Path == "/")
+                {
+                    context.Request.Path = "/Index.html";
+                }
+
+                return next();
+            });
+
+            app.UseStaticFiles();
+
+
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                RequestPath = "/node_modules",
+                FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, "node_modules"))
+            });
+        }
+    }
+```
+
+Check the example under https://github.com/chkr1011/MQTTnet/blob/master/Source/MQTTnet.Server/Web/Startup.cs for a correct WebSocket implementation in Net5.0 as well.
