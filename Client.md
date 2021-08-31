@@ -62,6 +62,39 @@ var options = new MqttClientOptionBuilder()
     .Build();
 ```
 
+# Using a Custom CA with TLS
+If your server is using a certificate by an unrecognized CA (that is not in the system store), you'll need to add a callback 
+to verify if the certificate is valid. Assuming you have the CA.crt file, you can use the following code:
+
+```csharp
+// Load the ca.crt. On some platforms you may also be able to use X509Certificate2.Import
+X509Certificate2 caCrt = new X509Certificate2(File.ReadAllBytes("ca.crt"));
+
+var options = new MqttClientOptionsBuilder()
+    .WithTls(
+        new MqttClientOptionsBuilderTlsParameters() {
+            UseTls = true,
+            SslProtocol = System.Security.Authentication.SslProtocols.Tls12,
+            CertificateValidationHandler = (certContext) => {
+                X509Chain chain = new X509Chain();
+                chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+                chain.ChainPolicy.RevocationFlag = X509RevocationFlag.ExcludeRoot;
+                chain.ChainPolicy.VerificationFlags = X509VerificationFlags.AllowUnknownCertificateAuthority;
+                chain.ChainPolicy.VerificationTime = DateTime.Now;
+                chain.ChainPolicy.UrlRetrievalTimeout = new TimeSpan(0, 0, 0);
+                chain.ChainPolicy.ExtraStore.Add(caCrt);
+
+                // convert provided X509Certificate to X509Certificate2
+                var x5092 = new X509Certificate2(certContext.Certificate);
+
+                return chain.Build(x5092);
+            }
+        }
+    )
+    .Build();
+
+```
+
 # TLS using a client certificate
 The following code shows how to connect to the server by using a client certificate based authentication:
 ```csharp
