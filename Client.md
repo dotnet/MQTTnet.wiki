@@ -64,7 +64,7 @@ var options = new MqttClientOptionBuilder()
 
 # Using a Custom CA with TLS
 If your server is using a certificate by an unrecognized CA (that is not in the system store), you'll need to add a callback 
-to verify if the certificate is valid. Assuming you have the CA.crt file, you can use the following code:
+to verify if the certificate is valid. Note this does not work prior to .NET 5.
 
 ```csharp
 // Load the ca.crt. On some platforms you may also be able to use X509Certificate2.Import
@@ -79,10 +79,11 @@ var options = new MqttClientOptionsBuilder()
                 X509Chain chain = new X509Chain();
                 chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
                 chain.ChainPolicy.RevocationFlag = X509RevocationFlag.ExcludeRoot;
-                chain.ChainPolicy.VerificationFlags = X509VerificationFlags.AllowUnknownCertificateAuthority;
+                chain.ChainPolicy.VerificationFlags = X509VerificationFlags.NoFlag;
                 chain.ChainPolicy.VerificationTime = DateTime.Now;
                 chain.ChainPolicy.UrlRetrievalTimeout = new TimeSpan(0, 0, 0);
-                chain.ChainPolicy.ExtraStore.Add(caCrt);
+                chain.ChainPolicy.CustomTrustStore.Add(caCrt);
+                chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
 
                 // convert provided X509Certificate to X509Certificate2
                 var x5092 = new X509Certificate2(certContext.Certificate);
