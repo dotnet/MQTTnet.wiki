@@ -74,3 +74,6 @@ In `Configure`:
 app.UseMqttEndpoint();
 app.UseMqttServer(server => app.ApplicationServices.GetRequiredService<MqttService().ConfigureMqttServer(server));
 ```
+
+# Performance testing
+If you are looking at performance, make sure to run in release mode and without debugger attached. Otherwise Visual Studio will slow things down painfully. Also you may want to disable console logging if you use it that can also slow things down extremely.
