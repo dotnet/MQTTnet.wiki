@@ -77,3 +77,6 @@ app.UseMqttServer(server => app.ApplicationServices.GetRequiredService<MqttServi
 
 # Performance testing
 If you are looking at performance, make sure to run in release mode and without debugger attached. Otherwise Visual Studio will slow things down painfully. Also you may want to disable console logging if you use it that can also slow things down extremely.
+
+# Limits for multi-subscriptions per single call
+In AWS IoT Core, there is a limit of 8 topic filters per subscription.
