@@ -1,5 +1,3 @@
-# MQTT V5 Features
-
 MQTTnet supports MQTT V5 Packets. Feature support is not 100 % yet and is being extended from time to time. The following tables shows which feature is already available for MQTTnet clients and servers. Features which are not listed here are not officially supported.
 
 | Feature | Client | Server |
