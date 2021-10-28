@@ -81,6 +81,36 @@ openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365
 openssl pkcs12 -export -out certificate.pfx -inkey key.pem -in cert.pem
 ```
 
+# Validate the CA certificate without having to install it on the machine
+
+```csharp
+var caFile = new FileInfo("root.crt");
+var ca = new X509Certificate2(caFile.FullName);
+
+options.TlsEndpointOptions.RemoteCertificateValidationCallback += (sender, cer, chain, sslPolicyErrors) =>
+{
+    try
+    {
+        if (sslPolicyErrors == SslPolicyErrors.None)
+        {
+            return true;
+        }
+
+        if (sslPolicyErrors == SslPolicyErrors.RemoteCertificateChainErrors)
+        {
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.ChainPolicy.VerificationFlags = X509VerificationFlags.NoFlag;
+            chain.ChainPolicy.ExtraStore.Add(ca);
+            chain.Build((X509Certificate2)cer);
+            return chain.ChainElements.Cast<X509ChainElement>().Any(a => a.Certificate.Thumbprint == ca.Thumbprint);
+        }
+    }
+    catch { }
+
+    return false;
+};
+```
+
 # Publishing messages
 The server is also able to publish MQTT application messages. The object is the same as for the client implementation. Due to the fact that the server is able to publish its own messages it is not required having a loopback connection in the same process. 
 
