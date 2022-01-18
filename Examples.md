@@ -14,3 +14,4 @@
 |Using AttributeRouting with your AspNetCore application|[Link](https://github.com/Atlas-LiftTech/MQTTnet.AspNetCore.AttributeRouting)|
 |Using the MQTT client in VB.net|[Link](https://github.com/chkr1011/MQTTnet/wiki/Using-the-MQTT-client-in-VB.net)|
 |Saunter MQTTnet Server AspNet5 AttributeRouting Example Project|[Link](https://github.com/Rikj000/Saunter-MQTTnet-AspNet5-AttributeRouting-ExampleProject)|
+|MQTT client console application which supports TCP / TLS / WS / WSS connection.|[Link](https://github.com/emqx/MQTT-Client-Examples/tree/master/mqtt-client-Csharp-MqttNet)|
