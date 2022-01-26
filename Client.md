@@ -112,7 +112,7 @@ var options = new ManagedMqttClientOptionsBuilder()
             SslProtocol = System.Security.Authentication.SslProtocols.Tls12,
             Certificates = new List<X509Certificate>()
             {
-                caCert, clientCert
+                clientCert, caCert
             }
         })
     .Build())
