@@ -1,40 +1,30 @@
-# From 3.0.13 to 3.0.14:
+# From 3.x to 4.0.0:
+* A lot of namespaces have changed in the server component. Basically all classes are still there but have to be imported using new namespaces.
+* The entire library now uses async events instead of handles implemented by interfaces. So every interface implementation like application message received handler in the client must be ported to an async event handler. The former context information is still available as regular event argument classes. When an event is not async it should return _Task.CompletedTask.
 
-## General:
+# From 3.0.13 to 3.0.14:
 * `MQTTnet.Adapter.MqttChannelAdapter` constructor has additional argument `IMqttPacketInspector` which is avalable as prroperty in `MQTTnet.Client.Options.IMqttClientOptions`.
 
 # From 3.0.11 to 3.0.12 or 3.0.13:
-
-## General:
 * Rename namespace `MQTTnet.AspNetCore` to `MQTTnet.AspNetCore.Extensions`.
 
 # From 3.0.9 to 3.0.10 or 3.0.11:
-
-## General:
 * Argument `logger` removed from `IMqttChannelAdapter MQTTnet.Adapter.CreateClientAdapter(IMqttClientOptions options, IMqttNetLogger logger)`.
   Create a constructor in your AdapterFactory and pass there the logger.
 * Pass the root logger to `MQTTnet.Adapter.MqttChannelAdapter`. For other use cases where you previously created an `CreateChildLogger` create a `CreateScopedLogger`.
 
 # From 3.0.8 to 3.0.9:
-
-## General:
 * Replace `MQTTnet.Diagnostics.IMqttNetChildLogger`with `MQTTnet.Diagnostics.IMqttNetLogger`.
 * Replace `MQTTnet.AspNetCore.ApplicationBuilderExtensions.SelectSubProtocol(requestedSubProtocolValues)` with `MQTTnet.AspNetCore.MqttSubProtocolSelector.SelectSubProtocol(requestedSubProtocolValues)`.
 * Class `MQTTnet.AspNetCore.ApplicationBuilderExtensions` is deprecated and will be removed in a future version.
 
 # From 3.0.6 to 3.0.7 or 3.0.8:
-
-## General:
 * Nothing special at the moment.
 
 # From 3.0.5 to 3.0.6:
-
-## General:
 * There is a new `Dictionary<object, object>` called `SessionItems`. It allows to store custom data in the session and is available in all interceptors. For more examples, check https://github.com/chkr1011/MQTTnet/wiki/Server#storing-data-in-the-session.
 
 # From 3.0.3 to 3.0.5:
-
-## General:
 * `MqttConnectReturnCode` is now deprecated, use `MqttConnectReasonCode` instead.
 * `ConnectAsync` has now a [CancellationToken](https://docs.microsoft.com/de-de/dotnet/api/system.threading.cancellationtoken?view=netframework-4.8) and can be used like this: `await mqttClient.ConnectAsync(options, CancellationToken.None));`
 
