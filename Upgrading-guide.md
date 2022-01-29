@@ -1,6 +1,7 @@
 # From 3.x to 4.0.0:
 * A lot of namespaces have changed in the server component. Basically all classes are still there but have to be imported using new namespaces.
-* The entire library now uses async events instead of handles implemented by interfaces. So every interface implementation like application message received handler in the client must be ported to an async event handler. The former context information is still available as regular event argument classes. When an event is not async it should return _Task.CompletedTask.
+* The entire library now uses async events instead of handles implemented by interfaces. So every interface implementation like application message received handler in the client must be ported to an async event handler. The former context information is still available as regular event argument classes. When an event is not async it should return _Task.CompletedTask_.
+* The server and client classes no longer support interface (IMqttClient etc.). The should be encapsulated in custom clients.
 
 # From 3.0.13 to 3.0.14:
 * `MQTTnet.Adapter.MqttChannelAdapter` constructor has additional argument `IMqttPacketInspector` which is avalable as prroperty in `MQTTnet.Client.Options.IMqttClientOptions`.
