@@ -5,6 +5,7 @@
 * A lot of overloads and extension methods have been removed to keep the public API clean and small. Thus previously used extension methods etc. must be created again in user code.
 * Due to security reasons the default (unencrypted) endpoint is no longer enabled by default. It is still present and can be activated via existing APIs.
 * The Server and the Clients no longer share common interfaces like _IApplicationMessagePublisher_. They now have unique implementations offering the best API for each purpose. This is a preparation in order to move the server components into a dedicated nuget package.
+* Several APIs were removed from the builder to keep the API small and clean. If a used API is gone there should be another suitable overload.
 
 # From 3.0.13 to 3.0.14:
 * `MQTTnet.Adapter.MqttChannelAdapter` constructor has additional argument `IMqttPacketInspector` which is avalable as prroperty in `MQTTnet.Client.Options.IMqttClientOptions`.
