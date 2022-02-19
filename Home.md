@@ -6,3 +6,8 @@ For MQTT protocol debugging and analytics the MQTT Client "MQTTnetApp" (https://
 
 A short reference on MQTT topics can be found under https://github.com/chkr1011/MQTTnet/wiki/MQTT-topics, too.
 
+## FAQ
+
+### My connection remains "Connected" (IsConnected=true) but the socket is already disconnected or the network connection is broken/disabled.
+This is by design. See post https://github.com/xamarin/xamarin-android/issues/1347#issuecomment-369729481. So switch over to at least QoS 1. Then the client can use a timeout and disconnect when to response is received.
+
