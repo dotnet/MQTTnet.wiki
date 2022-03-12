@@ -27,6 +27,8 @@ await mqttClient.StartAsync(options);
 Console.ReadLine();
 ```
 
+The managed client provides a `UseConnectedHandler` method to attach a handler for when the client connects. There is also a `ManagedMqttClient.ConnectingFailedHandler` property that can be set to track connection failures (in the 3.1.x release), and a `ManagedMqttClient.ConnectingFailedAsync` event (in the 4.x release).
+
 # Message processing
 Similar to the regular client the managed client also has a _Publish_ method. But for the managed client this method will not throw an exception on failure because the message is only added to an internal queue and processed later.
 
