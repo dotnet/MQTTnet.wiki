@@ -11,3 +11,7 @@ A short reference on MQTT topics can be found under https://github.com/chkr1011/
 ### My connection remains "Connected" (IsConnected=true) but the socket is already disconnected or the network connection is broken/disabled.
 This is by design. See post https://github.com/xamarin/xamarin-android/issues/1347#issuecomment-369729481. So switch over to at least QoS 1. Then the client can use a timeout and disconnect when to response is received.
 
+## I have troubles connecting when using TLS.
+Please check the following links.
+* https://docs.microsoft.com/en-us/dotnet/core/compatibility/cryptography/5.0/default-cipher-suites-for-tls-on-linux
+
