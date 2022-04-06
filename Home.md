@@ -8,6 +8,9 @@ A short reference on MQTT topics can be found under https://github.com/chkr1011/
 
 ## FAQ
 
+### How to use this library?
+The Wiki only describes meta topics. Code samples including descriptions are available in the _Samples_ directory in the repository. They can also be executed in a console.
+
 ### My connection remains "Connected" (IsConnected=true) but the socket is already disconnected or the network connection is broken/disabled.
 This is by design. See post https://github.com/xamarin/xamarin-android/issues/1347#issuecomment-369729481. So switch over to at least QoS 1. Then the client can use a timeout and disconnect when to response is received.
 
