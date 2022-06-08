@@ -7,6 +7,12 @@
 * The Server and the Clients no longer share common interfaces like _IApplicationMessagePublisher_. They now have unique implementations offering the best API for each purpose. This is a preparation in order to move the server components into a dedicated nuget package.
 * Several APIs were removed from the builder to keep the API small and clean. If a used API is gone there should be another suitable overload.
 
+Required Code Changes:
+
+     MqttTopicFilterComparer.IsMatch(x, y) 
+     to
+     MqttTopicFilterComparer.Compare(x, y) == MqttTopicFilterCompareResult.IsMatch)
+
 # From 3.0.13 to 3.0.14:
 * `MQTTnet.Adapter.MqttChannelAdapter` constructor has additional argument `IMqttPacketInspector` which is avalable as prroperty in `MQTTnet.Client.Options.IMqttClientOptions`.
 
