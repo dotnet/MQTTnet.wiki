@@ -13,6 +13,25 @@ Required Code Changes:
      to
      MqttTopicFilterComparer.Compare(x, y) == MqttTopicFilterCompareResult.IsMatch)
 
+     server.ClientUnsubscribedTopicHandler = new MqttServerClientUnsubscribedTopicHandlerDelegate(e => { ... });
+     to
+     server.ClientUnsubscribedTopicAsync += async e => { ... };
+
+     server.ApplicationMessageReceivedHandler = new MqttApplicationMessageReceivedHandlerDelegate(e => { ... });
+     to
+     server.InterceptingPublishAsync += async e => { ... };
+
+     var options = new MqttServerOptionsBuilder();
+     var mqttFactory = new MqttFactory();
+     var server = mqttFactory.CreateMqttServer(_serverLogger);
+     server.StartAsync(options.WithDefaultEndpointPort(port).Build()).Wait();
+     to
+     var options = new MqttServerOptionsBuilder();
+     var mqttFactory = new MqttFactory();
+     var server = mqttFactory.CreateMqttServer(options.WithDefaultEndpointPort(port).Build(), _serverLogger);
+     server.StartAsync().Wait();
+
+
 # From 3.0.13 to 3.0.14:
 * `MQTTnet.Adapter.MqttChannelAdapter` constructor has additional argument `IMqttPacketInspector` which is avalable as prroperty in `MQTTnet.Client.Options.IMqttClientOptions`.
 
