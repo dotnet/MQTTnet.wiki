@@ -9,28 +9,47 @@
 
 Required Code Changes:
 
-     MqttTopicFilterComparer.IsMatch(x, y) 
-     to
-     MqttTopicFilterComparer.Compare(x, y) == MqttTopicFilterCompareResult.IsMatch)
+- TopicFilter:
+    ```csharp
+    MqttTopicFilterComparer.IsMatch(x, y)
+    ```
+    to
+    ```csharp
+    MqttTopicFilterComparer.Compare(x, y) == MqttTopicFilterCompareResult.IsMatch)
+    ```
 
-     server.ClientUnsubscribedTopicHandler = new MqttServerClientUnsubscribedTopicHandlerDelegate(e => { ... });
-     to
-     server.ClientUnsubscribedTopicAsync += async e => { ... };
+- ClientUnsubscribedTopicHandler:
+    ```csharp
+    server.ClientUnsubscribedTopicHandler = new MqttServerClientUnsubscribedTopicHandlerDelegate(e => { ... });
+    ```
+    to
+    ```csharp
+    server.ClientUnsubscribedTopicAsync += async e => { ... };
+    ```
 
-     server.ApplicationMessageReceivedHandler = new MqttApplicationMessageReceivedHandlerDelegate(e => { ... });
-     to
-     server.InterceptingPublishAsync += async e => { ... };
-
-     var options = new MqttServerOptionsBuilder();
-     var mqttFactory = new MqttFactory();
-     var server = mqttFactory.CreateMqttServer(_serverLogger);
-     server.StartAsync(options.WithDefaultEndpointPort(port).Build()).Wait();
-     to
-     var options = new MqttServerOptionsBuilder();
-     var mqttFactory = new MqttFactory();
-     var server = mqttFactory.CreateMqttServer(options.WithDefaultEndpointPort(port).Build(), _serverLogger);
-     server.StartAsync().Wait();
-
+- ApplicationMessageReceivedHandler:
+    ```csharp
+    server.ApplicationMessageReceivedHandler = new MqttApplicationMessageReceivedHandlerDelegate(e => { ... });
+    ```
+    to
+    ```csharp
+    server.InterceptingPublishAsync += async e => { ... };
+    ```
+     
+- General server startup:
+    ```csharp
+    var options = new MqttServerOptionsBuilder();
+    var mqttFactory = new MqttFactory();
+    var server = mqttFactory.CreateMqttServer(_serverLogger);
+    await server.StartAsync(options.WithDefaultEndpointPort(port).Build());
+    ```
+    to
+    ```csharp
+    var options = new MqttServerOptionsBuilder();
+    var mqttFactory = new MqttFactory();
+    var server = mqttFactory.CreateMqttServer(options.WithDefaultEndpointPort(port).Build(), _serverLogger);
+    await server.StartAsync();
+    ```
 
 # From 3.0.13 to 3.0.14:
 * `MQTTnet.Adapter.MqttChannelAdapter` constructor has additional argument `IMqttPacketInspector` which is avalable as prroperty in `MQTTnet.Client.Options.IMqttClientOptions`.
