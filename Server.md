@@ -1,3 +1,5 @@
+**These samples are only valid for version 3. Please check the _Samples_ directory for samples and documentation for version 4.0+**
+
 # Preparation
 Creating a MQTT server is similar to creating a MQTT client. The following code shows the most simple way of creating a new MQTT server with a TCP endpoint which is listening at the default port 1883.
 ```csharp
