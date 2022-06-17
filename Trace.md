@@ -1,3 +1,5 @@
+**These samples are only valid for version 3. Please check the _Samples_ directory for samples and documentation for version 4.0+**
+
 # Simple trace
 Debug messages for the _MqttClient_ and _MqttServer_ can be consumed using a static event. The following code shows how to manually write all trace messages to the console window.
 
