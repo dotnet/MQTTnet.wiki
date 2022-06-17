@@ -1,3 +1,6 @@
+**These samples are only valid for version 3. Please check the _Samples_ directory for samples and documentation for version 4.0+**
+
+
 # Simple connection
 The following codes shows how to connect with a server:
 
