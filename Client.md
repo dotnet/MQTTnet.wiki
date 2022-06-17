@@ -1,3 +1,5 @@
+**These samples are only valid for version 3. Please check the _Samples_ directory for samples and documentation for version 4.0+**
+
 This video tutorial shows how to setup a MQTTnet client for Windows (UWP and IoT Core): https://www.youtube.com/watch?v=PSerr2fvnyc
 
 # Preparation
