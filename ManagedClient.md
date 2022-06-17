@@ -1,3 +1,5 @@
+**These samples are only valid for version 3. Please check the _Samples_ directory for samples and documentation for version 4.0+**
+
 # Preparation
 This project also contains a _managed_ MQTT client. The client has some additional functionality in comparison with the regular _MqttClient_. Those functionalities are reflecting the most common use cases and thus the _ManagedClient_ provides a out-of-the-box MQTT client with the following features.
 1. The managed client is _started_ once and will maintain the connection automatically including reconnecting etc.
