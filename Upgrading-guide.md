@@ -3,7 +3,7 @@
 * The entire library now uses async events instead of handles implemented by interfaces. So every interface implementation like application message received handler in the client must be ported to an async event handler. The former context information is still available as regular event argument classes. When an event is not async it should return _Task.CompletedTask_.
 * The server and client classes no longer support interface (IMqttClient etc.). The should be encapsulated in custom clients.
 * A lot of overloads and extension methods have been removed to keep the public API clean and small. Thus previously used extension methods etc. must be created again in user code.
-* Due to security reasons the default (unencrypted) endpoint is no longer enabled by default. It is still present and can be activated via existing APIs.
+* Due to security reasons the default (unencrypted) endpoint is no longer enabled by default. It is still present and can be activated via existing APIs (call _WithDefaultEndpoint()_).
 * The Server and the Clients no longer share common interfaces like _IApplicationMessagePublisher_. They now have unique implementations offering the best API for each purpose. This is a preparation in order to move the server components into a dedicated nuget package.
 * Several APIs were removed from the builder to keep the API small and clean. If a used API is gone there should be another suitable overload.
 
