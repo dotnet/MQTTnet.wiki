@@ -15,3 +15,5 @@ MQTTnet supports MQTT V5 Packets. Feature support is not 100 % yet and is being 
 | Shared Subscriptions | **Not supported** | **Not supported** | - |
 | Subscription Identifiers | Can be set when subscribing. | Supported | 3.1.0 + |
 | Wildcard Subscription Available | Can be set when subscribing. | Supported | 3.1.0 + |
+| **Server Features** |
+| $SYS | **Not supported** | **Not supported** | - |
