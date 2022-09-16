@@ -1,5 +1,3 @@
-# References
-
 This library is used in the following projects:
 
 * Azure Functions MQTT Bindings, <https://github.com/keesschollaart81/CaseOnline.Azure.WebJobs.Extensions.Mqtt>)
