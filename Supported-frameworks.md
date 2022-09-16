@@ -1,5 +1,3 @@
-#  Supported frameworks
-
 | Framwork           | Version     |
 | ------------------ | ----------- |
 |.NET                | 5.0+        |
