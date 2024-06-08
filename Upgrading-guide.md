@@ -2,7 +2,7 @@
 
 ## Limited framework support
 
-MQTTnet 5 only supports newer (and still supported) .NET versions starting with version 6.0. MQTTnet will start to drop support for frameworks as soon as support has officially ended by Microsoft.
+MQTTnet 5 only supports newer (and still supported) .NET versions starting with version 8.0. MQTTnet will start to drop support for frameworks as soon as support has officially ended by Microsoft.
 
 Changing the strategy ensures that the limited resources of this project can be used to implement new features faster. It also allows us to make use of new features like _Memory<>_ or _Span<>_ etc. which allowes improving the memory usage and performance of this library.
 
