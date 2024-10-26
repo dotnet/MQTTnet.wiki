@@ -16,11 +16,13 @@ The following table shows which version must be used.
 | - | - |
 | .NET 8.0 | 5 |
 | .NET 5.0 - 7.0 | 4 |
+| .NET Core 1.1+ | 4 |
 | .NET Framework 4.5.2 - 4.8.1 | 4 |
 | .NET Standard 1.3 - 2.1 | 4 |
-| UWP | 4 |
-
-
+| Blazor WebAssembly | 5 |
+| Mono 5.2+ | 4 |
+| UWP 10.0.10240+ | 4 |
+| Xamarin (Android / iOS) | 4 |
 
 ## How to use this library?
 
