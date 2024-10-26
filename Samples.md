@@ -1,1 +1,0 @@
-For samples please checkout directory _Samples_ in the repository.
